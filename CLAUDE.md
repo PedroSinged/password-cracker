@@ -36,6 +36,11 @@ Exemplo: `python main.py --hash "900150983cd24fb0d6963f7d28e17f72" --type md5 --
 Não há suíte de testes automatizada. Para validar mudanças, gere um hash conhecido
 com `HashDetector.hash_password()` e confirme que o cracker o encontra.
 
+## Skill obrigatória
+
+Antes de criar qualquer novo arquivo `.py` (ou reestruturar um existente),
+invoque a skill **`python-senior`** e siga o checklist dela.
+
 ## Convenções do código
 
 - **Português** em comentários, docstrings e mensagens ao usuário.
