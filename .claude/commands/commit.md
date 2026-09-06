@@ -1,5 +1,5 @@
 ---
-description: Cria commits semânticos e atômicos (feat/fix/imprv...), sempre com git pull antes
+description: Cria commits semânticos e atômicos (feat/fix/imprv...), com git pull antes e git push no final
 ---
 
 Você vai preparar e criar um ou mais commits para as mudanças atuais do repositório.
@@ -24,7 +24,10 @@ Você vai preparar e criar um ou mais commits para as mudanças atuais do reposi
    - Corpo opcional (linha em branco + explicação do *porquê*) quando não for óbvio.
 4. Não commitar `results/`, `__pycache__/`, nem segredos. Se aparecerem no diff,
    me avise antes.
-5. Só faça `git push` se eu pedir explicitamente.
+5. **Push no final.** Depois de criar todos os commits, rode
+   `git push origin <branch-atual>`. Se o push for rejeitado (remoto à frente),
+   rode `git pull origin <branch>`, pare e me avise se houver conflito; caso
+   contrário refaça o push.
 
 ## Passos
 
@@ -33,7 +36,8 @@ Você vai preparar e criar um ou mais commits para as mudanças atuais do reposi
 3. Agrupar as mudanças em unidades atômicas. Me mostrar o plano de commits
    (quais arquivos/hunks em cada um e a mensagem proposta) antes de executar.
 4. Para cada unidade: `git add` seletivo → `git commit -m "..."`.
-5. Ao final, `git log --oneline -n <qtd>` mostrando o que foi criado.
+5. `git push origin <branch>`.
+6. Ao final, `git log --oneline -n <qtd>` mostrando o que foi criado e enviado.
 
 ## Atribuição
 
