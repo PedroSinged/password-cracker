@@ -1,0 +1,10 @@
+# Dependencias do Password Cracker
+#
+# hashlib: biblioteca padrao do Python (md5, sha1, sha256, sha512) - nao precisa instalar
+# argparse / threading / queue: tambem sao built-in
+
+# argon2-cffi: suporte ao algoritmo de hash Argon2 (vencedor do Password Hashing Competition)
+argon2-cffi==21.3.0
+
+# bcrypt: suporte ao algoritmo de hash bcrypt, comum em bancos de dados de senhas
+bcrypt==4.0.1

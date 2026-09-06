@@ -1,0 +1,8 @@
+logs/
+*.log
+sniffer
+.claude/
+__pycache__/
+*.pyc
+.env
+results/
