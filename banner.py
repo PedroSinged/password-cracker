@@ -1,4 +1,4 @@
-VERSION = "v0.5"
+VERSION = "v0.6"
 
 # Códigos de cor ANSI (funcionam na maioria dos terminais modernos)
 CYAN = "\033[96m"

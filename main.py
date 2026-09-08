@@ -9,8 +9,8 @@ from brute_force import BruteForceCracker
 from reporter import Reporter
 from banner import print_banner
 
-# Tipos de hash suportados
-TIPOS_VALIDOS = ["md5", "sha1", "sha256", "sha512"]
+# Tipos de hash suportados — derivados do registro de algoritmos do hasher
+TIPOS_VALIDOS = list(HashDetector.ALGORITMOS)
 
 
 def contar_linhas(caminho):
@@ -70,7 +70,8 @@ def main():
         epilog='Exemplo: python main.py --hash "900150983cd24fb0d6963f7d28e17f72" --type md5 --brute --threads 4',
     )
     parser.add_argument("--hash", required=True, help="Hash alvo a ser quebrado")
-    parser.add_argument("--type", choices=TIPOS_VALIDOS, help="Tipo do hash (md5/sha1/sha256/sha512). Se omitido, é detectado automaticamente")
+    parser.add_argument("--type", choices=TIPOS_VALIDOS, metavar="TIPO",
+                        help=f"Tipo do hash ({' / '.join(TIPOS_VALIDOS)}). Se omitido, é detectado pelo comprimento")
     parser.add_argument("--wordlist", help="Caminho para o arquivo de wordlist (ataque de dicionário)")
     parser.add_argument("--brute", action="store_true", help="Ativa o ataque de força bruta")
     parser.add_argument("--threads", type=int, default=4, help="Número de threads (padrão: 4)")
@@ -92,6 +93,13 @@ def main():
     hash_type = args.type or HashDetector.detect_hash_type(args.hash)
     if hash_type not in TIPOS_VALIDOS:
         parser.error(f"tipo de hash desconhecido para o hash informado (comprimento {len(args.hash)})")
+
+    # Vários algoritmos compartilham o mesmo comprimento (ex.: md5/ntlm/md5_md5).
+    # Se o tipo foi detectado, avisa quais outros são possíveis.
+    if not args.type:
+        outros = [t for t in HashDetector.tipos_possiveis(args.hash) if t != hash_type]
+        if outros:
+            print(f"  Aviso: comprimento ambíguo — se falhar, tente --type {' ou --type '.join(outros)}\n")
 
     print("=" * 60)
     print("  PASSWORD CRACKER")

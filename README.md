@@ -6,7 +6,7 @@ Feita para estudo de criptografia, CTFs e testes de segurança **autorizados**.
 > ⚠️ Use apenas em hashes seus ou com permissão explícita. O autor não se
 > responsabiliza por uso indevido.
 
-**Status:** `v0.5`
+**Status:** `v0.6`
 
 ---
 
@@ -16,8 +16,10 @@ Feita para estudo de criptografia, CTFs e testes de segurança **autorizados**.
 - 💥 **Ataque de força bruta** — gera todas as combinações de um charset
   configurável (`min_length`, `max_length`, `charset`)
 - ⚡ **Multi-threading** — divisão do trabalho entre várias threads via `Queue` + `Lock`
-- 🧠 **Detecção automática de hash** — identifica `md5`, `sha1`, `sha256`, `sha512`
-  pelo comprimento
+- 🔓 **7 algoritmos** — `md5`, `sha1`, `sha256`, `sha512`, `ntlm` (Windows/AD),
+  `md5_md5` e `sha1_md5` (duplo hash, hashcat 2600 / 4700)
+- 🧠 **Detecção automática de hash** pelo comprimento, com aviso quando o
+  comprimento é ambíguo (ex.: `md5` × `ntlm` × `md5_md5`)
 - 📊 **Barra de progresso** em tempo real (tentativas / total)
 - 📁 **Relatórios automáticos** em JSON e HTML (tabela estilizada), salvos em
   `results/` com timestamp
@@ -55,7 +57,7 @@ para suporte futuro a esses algoritmos.
 ## Uso
 
 ```
-python main.py --hash <HASH> [--type md5|sha1|sha256|sha512]
+python main.py --hash <HASH> [--type md5|sha1|sha256|sha512|ntlm|md5_md5|sha1_md5]
                (--wordlist <arquivo> | --brute)
                [--threads N]
                [--min-length N] [--max-length N] [--charset "abc123"]
@@ -80,6 +82,12 @@ python main.py --hash "900150983cd24fb0d6963f7d28e17f72" --brute \
 
 ```bash
 python main.py --hash "5f4dcc3b5aa765d61d8327deb882cf99" --type md5 --wordlist wordlists/rockyou.txt --threads 8
+```
+
+**NTLM** (hash de senha do Windows / Active Directory — 32 hex, igual ao md5):
+
+```bash
+python main.py --hash "8846f7eaee8fb117ad06bdd830b7586c" --type ntlm --wordlist wordlists/rockyou.txt
 ```
 
 **Sem `--type`** (detecção automática pelo comprimento do hash):

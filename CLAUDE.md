@@ -15,7 +15,7 @@ Autor: Pedro Trindade (@PedroSinged) — github.com/PedroSinged/password-cracker
 |---|---|
 | `main.py` | CLI (argparse); orquestra tudo e mostra a barra de progresso |
 | `banner.py` | ASCII art + `print_banner()`, constante `VERSION` |
-| `hasher.py` | `HashDetector` — `detect_hash_type()` e `hash_password()` (estáticos) |
+| `hasher.py` | `HashDetector` — registro `ALGORITMOS`, `detect_hash_type()`, `tipos_possiveis()`, `hash_password()` (estáticos); MD4 puro para NTLM |
 | `wordlist_crack.py` | `WordlistCracker` — ataque de dicionário multi-thread |
 | `brute_force.py` | `BruteForceCracker` — força bruta multi-thread |
 | `reporter.py` | `Reporter` — relatórios JSON e HTML em `results/` |
@@ -46,10 +46,17 @@ invoque a skill **`python-senior`** e siga o checklist dela.
 - **Português** em comentários, docstrings e mensagens ao usuário.
 - Somente biblioteca padrão no código atual (`hashlib`, `argparse`, `threading`,
   `queue`). Ao introduzir `argon2-cffi`/`bcrypt`, faça em `hasher.py`.
-- Tipos de hash suportados: `md5`, `sha1`, `sha256`, `sha512` (detectados pelo
-  comprimento em `HashDetector.detect_hash_type`). A lista canônica está em
-  `TIPOS_VALIDOS` no `main.py`.
-- Hashes comparados sempre em minúsculas (`target_hash.lower()`).
+- Tipos de hash suportados: `md5`, `sha1`, `sha256`, `sha512`, `ntlm`,
+  `md5_md5`, `sha1_md5`. A fonte canônica é o dict `HashDetector.ALGORITMOS`
+  em `hasher.py` (nome → função `(senha: str) -> digest hex`); `TIPOS_VALIDOS`
+  no `main.py` é só `list(HashDetector.ALGORITMOS)`. Para adicionar um algoritmo,
+  registre em `ALGORITMOS` **e** em `COMPRIMENTOS` no `hasher.py` — mais nada.
+- `detect_hash_type` dá o palpite pelo comprimento; `tipos_possiveis` lista todos
+  os tipos com aquele comprimento (o `main.py` avisa quando é ambíguo).
+- NTLM = MD4 (RFC 1320) da senha em UTF-16-LE. O MD4 é implementado à mão em
+  `hasher.py` (`_md4`) porque o OpenSSL 3 o removeu do `hashlib`.
+- Hashes comparados sempre em minúsculas (`target_hash.lower()`); todo digest
+  do registro já sai em minúsculas.
 
 ## Padrão de concorrência (importante)
 
